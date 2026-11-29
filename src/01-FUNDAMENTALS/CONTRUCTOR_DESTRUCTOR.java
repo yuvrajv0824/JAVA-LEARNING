@@ -20,7 +20,7 @@ HOW:
 
 SYNTAX:
 ClassName(parameters) {
-   // initialization
+  // initialization
 }
 
 EXAMPLE FLOW:
@@ -78,14 +78,34 @@ CONSTRUCTOR TYPES:
 
         // 3 PARAMETERIZED CONSTRUCTOR:
         // Values are passed while creating the object.
-        ParameterizedStudent stud3 = new ParameterizedStudent("Aria", 03);
+        ParameterizedStudent stud3 = new ParameterizedStudent("Aria", 3);
         System.out.println("Parameterized name: " + stud3.name);
         System.out.println("Parameterized age: " + stud3.age);
+
+        /*
+THIS KEYWORD:
+this refers to the current object.
+this.name means instance variable name of the current object.
+name means constructor parameter.
+*/
+        ThisStudent stud4 = new ThisStudent("Yuvraj", 22);
+        stud4.display();
+
+        /*
+STATIC VS NON-STATIC:
+Static member belongs to class and is called using ClassName.
+Non-static member belongs to object and is called using object name.
+*/
+        StaticStudent.showCollege();
+        StaticStudent stud5 = new StaticStudent("muffin");
+        stud5.introduce();
     }
+
     static class Student {
 
         String name;
         int age;
+
         // Constructor:
         // Same name as class, no return type, runs when new Student() is used.
         Student()
@@ -97,11 +117,15 @@ CONSTRUCTOR TYPES:
             System.out.println("age:" + age + " " + "name:" + name);
         }
     }
-} // Default constructor: Java creates it automatically because we wrote no constructor.
+}
+
+// Default constructor: Java creates it automatically because we wrote no constructor.
 class DefaultStudent {
     String name;
     int age;
-} // No-argument constructor: written by us and receives no parameters.
+}
+
+// No-argument constructor: written by us and receives no parameters.
 class NoArgumentStudent {
     String name;
     int age;
@@ -110,7 +134,9 @@ class NoArgumentStudent {
         name = "Not assigned";
         age = 0;
     }
-} // Parameterized constructor: written by us and receives values during object creation.
+}
+
+// Parameterized constructor: written by us and receives values during object creation.
 class ParameterizedStudent {
     String name;
     int age;
@@ -120,3 +146,70 @@ class ParameterizedStudent {
         age = studentAge;
     }
 }
+
+// this refers to the current object being created.
+class ThisStudent {
+    String name;
+    int age;
+
+    ThisStudent(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    void display() {
+        System.out.println("This keyword - Name: " + name + ", Age: " + age);
+    }
+}
+
+// Static belongs to class; non-static belongs to each object.
+class StaticStudent {
+    static String college = "ABC College";
+    String name;
+
+    StaticStudent(String name) {
+        this.name = name;
+    }
+
+    static void showCollege() {
+        System.out.println("College: " + college);
+    }
+
+    void introduce() {
+        System.out.println("Student name: " + name);
+    }
+}
+
+/*
+DESTRUCTOR IN JAVA:
+
+Java has no destructor like C++.
+
+C++ uses a destructor to clean an object when it is destroyed.
+Java uses Garbage Collection (GC) automatically.
+
+When an object is no longer reachable through any reference,
+the Garbage Collector can remove it from memory.
+
+Important:
+- We cannot control the exact time when GC removes an object.
+- Java has no destructor syntax such as ~ClassName().
+- finalize() is old/deprecated and should not be used.
+- Resources such as files or database connections are closed using close(),
+  which is learned later.
+*/
+
+// imp topic for backend
+
+/*
+GARBAGE COLLECTION EXAMPLE:
+
+Student temp = new Student();
+temp = null;
+
+After temp = null, no reference points to that Student object.
+The object becomes eligible for Garbage Collection.
+
+System.gc(); requests Garbage Collection,
+but Java does not guarantee when GC will run.
+*/
