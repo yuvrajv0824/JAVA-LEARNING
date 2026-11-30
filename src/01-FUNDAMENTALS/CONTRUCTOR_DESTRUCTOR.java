@@ -4,6 +4,11 @@ CONSTRUCTOR (What / Why / How):
 
 so yuvraj is args and stud_name is parameter?
 
+Student(String name, int age)  {  // Student = class name and constructor name
+    this.name = name;            // this.name = instance variable, name = parameter
+    this.age = age;             // this.age = instance variable, age = parameter
+}
+
 WHAT:
 A constructor is a special class member that automatically runs
 when an object is created using new.
@@ -88,6 +93,7 @@ this refers to the current object.
 this.name means instance variable name of the current object.
 name means constructor parameter.
 */
+        //so this is acts like bro store this value in this var,guide path
         ThisStudent stud4 = new ThisStudent("Yuvraj", 22);
         stud4.display();
 
