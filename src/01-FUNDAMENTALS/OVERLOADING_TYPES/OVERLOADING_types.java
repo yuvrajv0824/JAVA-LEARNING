@@ -1,9 +1,10 @@
+package OVERLOADING_TYPES;
 public class OVERLOADING_types {
     public static void main(String[] args) {
 //they have  same name but different parameters.
 
         //method =  return_dt_type name()
-        //constructor = classname()
+        //constructor = class_name()
         // so method-dt =constructor =method+dt
 /*
  TOPIC: JAVA OVERLOADING & OOP BASICS
