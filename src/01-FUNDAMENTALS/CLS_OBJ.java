@@ -40,7 +40,7 @@ Both use the same Student blueprint, but hold separate data.
 */
 Scanner sc=new Scanner(System.in);
         // Create an object from Student class.
-        Student stud1 = new Student();
+        stud stud1 = new stud();
         // Take input and store it directly in this object's variables.
         System.out.println("Enter student age:");
         stud1.age = sc.nextInt();   //assigned a normal var for method var with class
@@ -50,8 +50,8 @@ Scanner sc=new Scanner(System.in);
         stud1.introduce(); //method call using obj
         sc.close();
 
-        Student stud2; // only reference variable; no object yet
-        stud2 = new Student(); //2nd obj
+        stud stud2; // only reference variable; no object yet
+        stud2 = new stud(); //2nd obj
         stud2.age=22;
         stud2.name="yuvraj";
         stud2.introduce();
@@ -74,7 +74,7 @@ stud2 = new Student();    // object is created here
 Student is a separate class.
 It is a blueprint, not an object.
 */
-class Student {
+class stud {
     // Instance variables: every Student object gets separate copies.
     String name;
     int age;
