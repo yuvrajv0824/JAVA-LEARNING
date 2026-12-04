@@ -1,3 +1,4 @@
+
 public class STATIC_FINAL {
 
     /*
@@ -44,6 +45,7 @@ public class STATIC_FINAL {
     2. Used to distinguish instance variables from parameters.
     3. Cannot be used directly inside a static method.
     */
+
 
     public static void main(String[] args) {
 
@@ -114,15 +116,6 @@ class Emp {
     static void displayCompany() {
         System.out.println("Welcome to " + company);
     }
-
-
-    /*
-    FINAL KEYWORD:
-
-    final variable -> Cannot be reassigned.
-    final method -> Cannot be overridden.
-    final class -> Cannot be inherited.
-    */
 
 
     // Static final nested class
