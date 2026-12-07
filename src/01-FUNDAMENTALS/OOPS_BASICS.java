@@ -1,5 +1,3 @@
-import org.w3c.dom.ls.LSOutput;
-
 /*
 OOP - OBJECT-ORIENTED PROGRAMMING
 

@@ -1,6 +1,6 @@
 // Static decides ownership; access modifiers decide permission. IMP rule
 public class STATIC_FINAL {
-//static method use the class.method.var to acces so
+//static method use the class.method.var to access so
     /*
     Static is the shared garden of the house; non-static is each person's private room.
     Ownership tells us where it belongs, while access modifiers decide who can enter.
