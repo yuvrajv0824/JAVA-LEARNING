@@ -1,144 +1,297 @@
 
-public class INHERT {
-    /*  TYPES OF INHERITANCE
+/*
+    INHERITANCE
+
+    Inheritance is an OOP concept where one class acquires
+    the accessible fields and methods of another class.
+
+    Parent class = Superclass
+    Child class  = Subclass
+
+    extends = keyword used to inherit a class.
+
+    IS-A relationship:
+    Car IS-A Vehicle.
+    Bike IS-A Vehicle.
+
+    The child class can use inherited fields and methods
+    without declaring them again.
+
+
+    TYPES OF INHERITANCE
 
     1. SINGLE INHERITANCE
-       One child inherits from one parent.
 
-           A
-           |
-           B
+       One parent class and one child class.
 
-       Example: Car extends Vehicle
-       Java: Supported.
+       Vehicle
+          |
+         Car
 
     2. MULTILEVEL INHERITANCE
-       Inheritance forms a chain of classes.
 
-           A
-           |
-           B
-           |
-           C
+       A class inherits from another child class,
+       creating an inheritance chain.
 
-       Example: Animal -> Dog -> Puppy
-       Java: Supported.
-       C can access accessible inherited members
-       from A and B.
+       Vehicle
+          |
+         Car
+          |
+       SportsCar
 
     3. HIERARCHICAL INHERITANCE
-       Multiple children inherit from one parent.
 
-             A
-            / \
-           B   C
+       Multiple child classes inherit from one parent.
 
-       Example: Vehicle -> Car, Bike
-       Java: Supported.
+              Vehicle
+              /     \
+            Car     Bike
 
     4. MULTIPLE INHERITANCE
-       One child inherits from multiple parents.
 
-           A   B
-            \ /
-             C
+       One child class inherits from multiple parent classes.
 
-       Java: Not supported through classes.
-       Reason: Can cause method ambiguity
-       (Diamond Problem).
-       Alternative: Implement multiple interfaces.
+       Parent1     Parent2
+           \       /
+            Child
+
+       Java does not support multiple inheritance
+       through classes.
 
     5. HYBRID INHERITANCE
+
        Combination of two or more inheritance types.
 
-             A
-            / \
-           B   C
-            \ /
-             D
+       Here, hierarchical + multilevel inheritance.
 
-       Java: Not supported through classes alone.
-       Can be achieved using classes and interfaces.
+                    Vehicle
+                   /       \
+                 Car       Bike
+                /   \
+          SportsCar  ElectricCar
 
-    INTERVIEW POINTS
-    1. Which inheritance types does Java support
-       through classes?
-       Single, Multilevel and Hierarchical.
 
-    2. Why doesn't Java support multiple
-       inheritance through classes?
-       To avoid ambiguity and complexity.
+    IMPORTANT POINTS
 
-    3. What is the Diamond Problem?
-       Ambiguity caused by conflicting inherited
-       method implementations.
+    1. Java uses extends for class inheritance.
+    2. A class can directly extend only one class.
+    3. Accessible fields and methods can be inherited.
+    4. Constructors are not inherited.
+    5. Private members cannot be accessed directly
+       from the child class.
+    6. Each object has its own instance field values.
+*/
 
-    4. How does Java support multiple inheritance?
-       Through interfaces.
-    */
+
+public class INHERT {
+
     public static void main(String[] args) {
 
-        // Inheritance = one class acquiring
-        // attributes and methods of another class.
-// INHERITANCE
-// Inheritance = process where one class acquires
-// attributes (fields) and methods of another class.
+        // SINGLE INHERITANCE
+        System.out.println("\nSINGLE INHERITANCE");
 
-// Parent class = Superclass
-// Child class = Subclass
-// extends = keyword used to inherit a class.
+        Car car = new Car();
 
-// IS-A relationship:
-// Car IS-A Vehicle
-// Bike IS-A Vehicle
+        car.speed = 120;
+        car.wheels = 4;
+        car.doors = 2;
 
-// Parent class members can be reused by child classes.
+        car.displayVehicle();
+        car.displayCar();
 
-// Types of inheritance in Java:
-// 1. Single
-// 2. Multilevel
-// 3. Hierarchical
-// 4. Multiple (through interfaces)
-// 5. Hybrid (through interfaces)
-        Car cars = new Car();
-        cars.go();
-        cars.stop();
 
-        Bike bikes = new Bike();
-        bikes.go();
-        bikes.stop();
+        // MULTILEVEL INHERITANCE
+        System.out.println("\nMULTILEVEL INHERITANCE");
 
-        System.out.println(cars.speed);
-        System.out.println(bikes.speed);
-        System.out.println(cars.door);
+        SportsCar sportsCar = new SportsCar();
+
+        sportsCar.speed = 200;
+        sportsCar.wheels = 4;
+        sportsCar.doors = 2;
+        sportsCar.turbo = true;
+
+        sportsCar.displayVehicle();
+        sportsCar.displayCar();
+        sportsCar.displaySportsCar();
+
+
+        // HIERARCHICAL INHERITANCE
+        System.out.println("\nHIERARCHICAL INHERITANCE");
+
+        Car familyCar = new Car();
+
+        familyCar.speed = 100;
+        familyCar.wheels = 4;
+        familyCar.doors = 4;
+
+        Bike bike = new Bike();
+
+        bike.speed = 80;
+        bike.wheels = 2;
+        bike.seats = 2;
+
+        familyCar.displayVehicle();
+        familyCar.displayCar();
+
+        bike.displayVehicle();
+        bike.displayBike();
+
+
+        // HYBRID INHERITANCE
+        System.out.println("\nHYBRID INHERITANCE");
+
+        // Hierarchical: Vehicle -> Car, Bike
+        // Multilevel: Vehicle -> Car -> SportsCar
+        // Multilevel: Vehicle -> Car -> ElectricCar
+
+        SportsCar hybridSportsCar = new SportsCar();
+
+        hybridSportsCar.speed = 220;
+        hybridSportsCar.wheels = 4;
+        hybridSportsCar.doors = 2;
+        hybridSportsCar.turbo = true;
+
+        hybridSportsCar.displayVehicle();
+        hybridSportsCar.displayCar();
+        hybridSportsCar.displaySportsCar();
+
+        ElectricCar electricCar = new ElectricCar();
+
+        electricCar.speed = 150;
+        electricCar.wheels = 4;
+        electricCar.doors = 4;
+        electricCar.batteryCapacity = 75;
+
+        electricCar.displayVehicle();
+        electricCar.displayCar();
+        electricCar.displayElectricCar();
+
+        Bike hybridBike = new Bike();
+
+        hybridBike.speed = 80;
+        hybridBike.wheels = 2;
+        hybridBike.seats = 2;
+
+        hybridBike.displayVehicle();
+        hybridBike.displayBike();
+
     }
 }
 
-// Parent / Superclass
+
+// PARENT CLASS
+// Vehicle is the common parent class.
+// Car and Bike inherit its accessible fields and methods.
+
 class Vehicle {
 
     double speed;
 
     void go() {
-        System.out.println("started");
+        System.out.println("Vehicle started");
     }
 
     void stop() {
-        System.out.println("stopped");
+        System.out.println("Vehicle stopped");
+    }
+
+    void displayVehicle() {
+        System.out.println("Speed: " + speed);
     }
 }
 
-// Child / Subclass
+
+// SINGLE INHERITANCE
+// Vehicle -> Car
+// Car directly inherits from one parent: Vehicle.
+// Car is also used in hierarchical, multilevel
+// and hybrid inheritance.
+
 class Car extends Vehicle {
 
-    int wheels = 4;
-    int door = 2;
+    int wheels;
+    int doors;
+
+    void displayCar() {
+        System.out.println("Wheels: " + wheels);
+        System.out.println("Doors: " + doors);
+    }
 }
 
-// Child / Subclass
+
+// HIERARCHICAL INHERITANCE
+// Vehicle -> Car
+// Vehicle -> Bike
+// Both Car and Bike inherit from the same parent.
+
 class Bike extends Vehicle {
 
-    int wheels = 2;
-    int seat = 2;
+    int wheels;
+    int seats;
+
+    void displayBike() {
+        System.out.println("Wheels: " + wheels);
+        System.out.println("Seats: " + seats);
+    }
 }
 
+
+// MULTILEVEL INHERITANCE
+// Vehicle -> Car -> SportsCar
+// SportsCar inherits from Car and indirectly from Vehicle.
+
+class SportsCar extends Car {
+
+    boolean turbo;
+
+    void displaySportsCar() {
+        System.out.println("Turbo: " + turbo);
+    }
+}
+
+
+// MULTILEVEL INHERITANCE
+// Vehicle -> Car -> ElectricCar
+// ElectricCar also inherits from Car and Vehicle.
+
+class ElectricCar extends Car {
+
+    int batteryCapacity;
+
+    void displayElectricCar() {
+        System.out.println("Battery: " + batteryCapacity + " kWh");
+    }
+}
+
+
+/*
+    MULTIPLE INHERITANCE IN JAVA
+
+    Multiple inheritance means one child class
+    inherits from more than one parent class.
+
+    Java does not support multiple inheritance
+    through classes.
+
+    Reason:
+    It can create ambiguity when two parent classes
+    contain the same method.
+
+    This is commonly called the Diamond Problem.
+
+    Java provides interfaces to achieve multiple
+    inheritance of type.
+
+    A class can:
+    1. Extend one class using extends.
+    2. Implement multiple interfaces using implements.
+
+    Example structure:
+
+       Interface1     Interface2
+             \         /
+                Class
+
+    We will study interfaces and their implementation
+    separately.
+*/

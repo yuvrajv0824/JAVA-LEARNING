@@ -154,8 +154,6 @@ public class OOPS_BASICS {
         System.out.println("Position: " + d.ordinal());
     }
 }
-
-
 // HELPER CLASS:
 // A class declared outside the main class.
 // It contains the employee's data and behaviour.
@@ -169,7 +167,6 @@ class empp {
     int age;
     Department department;
 
-
     // CONSTRUCTOR:
     // Executes automatically when an Emp object is created.
     // Has the same name as the class and no return type.
@@ -177,7 +174,6 @@ class empp {
     empp() {
         System.out.println("Employee object created");
     }
-
 
     // INSTANCE METHOD:
     // Defines the behaviour of an Emp object.
@@ -191,8 +187,6 @@ class empp {
 
     }
 }
-
-
 // ENUM DECLARATION:
 // Department is a custom data type with fixed constants.
 // Only MCA, BCA, MBA and BCOM are valid Department values.

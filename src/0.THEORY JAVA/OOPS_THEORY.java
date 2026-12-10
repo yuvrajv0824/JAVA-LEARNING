@@ -1,7 +1,6 @@
 public class OOPS_THEORY {
     public static void main(String[] args) {
-        /*
-             OOPS BASICS
+        /*   OOPs BASICS
 1. WHAT IS OOP?
 
    What:
@@ -47,12 +46,8 @@ public class OOPS_THEORY {
       Why: Reduces complexity.
       How: Abstract classes and interfaces.
       Example: Driving a car without knowing engine internals.
-
-
 /*
-========================================
          JAVA FUNDAMENTALS
-========================================
 
 1. WHAT IS JAVA?
    - Java is a high-level, object-oriented programming language.
