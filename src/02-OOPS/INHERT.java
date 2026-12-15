@@ -295,4 +295,4 @@ class ElectricCar extends Car {
     We will study interfaces and their implementation
     separately.
 */
-//started notes more so and droppping code due to exams
+//started notes more so and droppping code due to exams ok
