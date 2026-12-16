@@ -23,9 +23,9 @@ target/
 // /=ingnore a folder to git 
 # Local learning plan
 /java-master-sheet.md
-/INTERSHIP/
+/internship/
 
-/src/INTERSHIP/
+/src/com/javaclean/INTERNSHIP/
 
 # OS junk
 .DS_Store
